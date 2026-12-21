@@ -24,6 +24,7 @@ func main() {
 	}
 
 	findAllStudents(students)
+	getAverage(students)
 
 }
 
@@ -34,5 +35,17 @@ func findAllStudents(students []Student) {
 		fmt.Println("age: ", student.age)
 		fmt.Println("mark ", student.marks)
 	}
+
+}
+
+func getAverage(students []Student) {
+
+	var sum int
+	for _, student := range students {
+		sum += student.marks
+	}
+	average := sum / len(students)
+
+	fmt.Println("Average Marks' ", average)
 
 }

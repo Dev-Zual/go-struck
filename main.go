@@ -25,6 +25,7 @@ func main() {
 
 	findAllStudents(students)
 	getAverage(students)
+	getHighestMarkStudent(students)
 
 }
 
@@ -47,5 +48,22 @@ func getAverage(students []Student) {
 	average := sum / len(students)
 
 	fmt.Println("Average Marks' ", average)
+
+}
+
+func getHighestMarkStudent(students []Student) {
+
+	highestMarkStudent := students[0]
+
+	for _, student := range students {
+
+		if student.marks > highestMarkStudent.marks {
+			highestMarkStudent = student
+		}
+	}
+	fmt.Println("Highest Mark student!")
+	fmt.Println("name", highestMarkStudent.name)
+	fmt.Println("Age: ", highestMarkStudent.age)
+	fmt.Println("Mark: ", highestMarkStudent.marks)
 
 }

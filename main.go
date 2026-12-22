@@ -8,6 +8,14 @@ type Student struct {
 	marks int
 }
 
+func (s Student) displayStudent() {
+	// fmt.Println("method")
+	fmt.Println(s.name)
+	fmt.Println(s.age)
+	fmt.Println(s.marks)
+
+}
+
 func main() {
 
 	students := []Student{
@@ -23,21 +31,25 @@ func main() {
 		},
 	}
 
-	findAllStudents(students)
+	for _, student := range students {
+		student.displayStudent()
+	}
+
+	// findAllStudents(students)
 	getAverage(students)
 	getHighestMarkStudent(students)
 
 }
 
-func findAllStudents(students []Student) {
+// func findAllStudents(students []Student) {
 
-	for _, student := range students {
-		fmt.Println("name: ", student.name)
-		fmt.Println("age: ", student.age)
-		fmt.Println("mark ", student.marks)
-	}
+// 	for _, student := range students {
+// 		fmt.Println("name: ", student.name)
+// 		fmt.Println("age: ", student.age)
+// 		fmt.Println("mark ", student.marks)
+// 	}
 
-}
+// }
 
 func getAverage(students []Student) {
 

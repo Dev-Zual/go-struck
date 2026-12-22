@@ -16,6 +16,16 @@ func (s Student) displayStudent() {
 
 }
 
+func (s Student) isPasses() bool {
+
+	if s.marks >= 50 {
+		return true
+	} else {
+		return false
+	}
+
+}
+
 func main() {
 
 	students := []Student{
@@ -33,6 +43,11 @@ func main() {
 
 	for _, student := range students {
 		student.displayStudent()
+		if student.isPasses() {
+			fmt.Println(student.name, "Passed")
+		} else {
+			fmt.Println(student.name, "Failed")
+		}
 	}
 
 	// findAllStudents(students)

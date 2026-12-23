@@ -32,6 +32,10 @@ func (s *Student) updateMarks(newMark int) {
 	fmt.Println("new mark", s.marks)
 }
 
+func (s *Student) increaseMarks(amount int) {
+	s.marks += amount
+}
+
 func main() {
 
 	students := []Student{
@@ -55,6 +59,8 @@ func main() {
 			fmt.Println(" invalid input!")
 		}
 		students[i].updateMarks(newMark)
+		students[i].increaseMarks(5)
+		fmt.Println("increase marks", students[i].name, students[i].marks)
 		if students[i].isPasses() {
 			fmt.Println(students[i].name, "Passed")
 		} else {

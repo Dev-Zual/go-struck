@@ -26,6 +26,12 @@ func (s Student) isPasses() bool {
 
 }
 
+func (s *Student) updateMarks(newMark int) {
+	s.marks = newMark
+
+	fmt.Println("new mark", s.marks)
+}
+
 func main() {
 
 	students := []Student{
@@ -41,12 +47,18 @@ func main() {
 		},
 	}
 
-	for _, student := range students {
-		student.displayStudent()
-		if student.isPasses() {
-			fmt.Println(student.name, "Passed")
+	for i := range students {
+		students[i].displayStudent()
+		var newMark int
+		fmt.Print("enter a mark :")
+		if _, err := fmt.Scan(&newMark); err != nil {
+			fmt.Println(" invalid input!")
+		}
+		students[i].updateMarks(newMark)
+		if students[i].isPasses() {
+			fmt.Println(students[i].name, "Passed")
 		} else {
-			fmt.Println(student.name, "Failed")
+			fmt.Println(students[i].name, "Failed")
 		}
 	}
 
@@ -68,17 +80,25 @@ func main() {
 
 func getAverage(students []Student) {
 
+	if len(students) == 0 {
+		fmt.Println("no students available!")
+	}
+
 	var sum int
 	for _, student := range students {
 		sum += student.marks
 	}
-	average := sum / len(students)
+	average := float64(sum) / float64(len(students))
 
 	fmt.Println("Average Marks' ", average)
 
 }
 
 func getHighestMarkStudent(students []Student) {
+
+	if len(students) == 0 {
+		fmt.Println("no students available!")
+	}
 
 	highestMarkStudent := students[0]
 
